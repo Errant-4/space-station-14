@@ -64,7 +64,12 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         PR_TITLE: Stable to master sync after publish
-        PR_BODY: Merges stable into master, and updates changelog if applicable. When handling this PR, do not squash, do not use the merge queue. Do not delete Stable
+        PR_BODY: "$(cat <<EOF
+          Merges stable into master, and updates changelog if applicable
+          
+          When handling this PR, do not squash, do not use the merge queue. Do not delete Stable
+          EOF
+          )"
       run: |
         if [ -z "$(gh pr list --repo "$GITHUB_REPOSITORY" --head stable --base master --state open --json number --jq '.[].number')" ]; then
           if [ "$DRY_RUN" = "true" ]; then
