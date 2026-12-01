@@ -60,12 +60,6 @@ jobs:
     - name: Install dependencies
       run: dotnet restore Content.Packaging/Content.Packaging.csproj
 
-    - name: Get last publish SHA
-      id: last-publish
-      run: Tools/actions_get_last_publish_sha.py
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
     - name: Create PR from stable to master
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
