@@ -13,9 +13,14 @@ on:
         default: false
         type: boolean
       version:
-        description: YES, THIS IS THE EXPERIMENTAL ONE. Optional version tag to apply to the released commit and push (used as-is, e.g. 'v2026.08.0'); adds no tag when empty.
+        description: Optional version tag to apply to the released commit and push (used as-is, e.g. 'v2026.08.0'. See the last used version number at https://github.com/space-wizards/space-station-14/tags); adds no tag when empty.
         required: false
         type: string
+      skip_changelog_and_tag:
+        description: Skip changelog generation, committing it and tagging sources. (ONLY use this if something failed and you need to bypass it).
+        required: false
+        default: false
+        type: boolean
   # schedule:
    # - cron: '0 10 * * *'
 
